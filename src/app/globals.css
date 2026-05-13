@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-innovation-50: #eef2ff;
+  --color-innovation-100: #e0e7ff;
+  --color-innovation-200: #c7d2fe;
+  --color-innovation-300: #a5b4fc;
+  --color-innovation-400: #818cf8;
+  --color-innovation-500: #6366f1;
+  --color-innovation-600: #4f46e5;
+  --color-innovation-700: #4338ca;
+  --color-innovation-800: #3730a3;
+  --color-innovation-900: #312e81;
+
+  --color-drone: #06b6d4;
+  --color-ecell: #10b981;
+  --color-urs: #f59e0b;
+  --color-aiml: #8b5cf6;
+  --color-uix: #ec4899;
+  --color-kpic: #3b82f6;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(1deg); }
+  66% { transform: translateY(5px) rotate(-1deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 8s ease-in-out 2s infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
