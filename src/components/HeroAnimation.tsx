@@ -6,7 +6,7 @@ const verticals = [
   { label: "Drone", color: "#06b6d4", shape: "circle" },
   { label: "E-Cell", color: "#10b981", shape: "triangle" },
   { label: "URS", color: "#f59e0b", shape: "hexagon" },
-  { label: "AI/ML", color: "#8b5cf6", shape: "diamond" },
+  { label: "AI", color: "#8b5cf6", shape: "diamond" },
   { label: "UI/UX", color: "#ec4899", shape: "square" },
   { label: "KPIC", color: "#3b82f6", shape: "star" },
 ];

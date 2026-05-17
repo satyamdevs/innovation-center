@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,9 +58,16 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 }
 
 export default function ClubHero({ vertical }: Props) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
+  const handleImgError = useCallback(() => {
+    const parent = wrapperRef.current;
+    if (!parent) return;
+    parent.classList.add("flex", "items-center", "justify-center", "bg-white/10", "rounded-2xl");
+    parent.innerHTML = `<span class="text-4xl text-white font-bold">${vertical.shortName.charAt(0)}</span>`;
+  }, [vertical.shortName]);
 
   const stats = [
     { icon: Users, value: vertical.members?.length || vertical.team.length, suffix: "+", label: "Members" },
@@ -91,21 +98,13 @@ export default function ClubHero({ vertical }: Props) {
             transition={{ duration: 0.5 }}
             className="shrink-0"
           >
-            <div className="relative w-32 h-32 sm:w-40 sm:h-40">
+            <div ref={wrapperRef} className="relative w-32 h-32 sm:w-40 sm:h-40">
               <Image
                 src={`/images/clubs/${vertical.id}-logo.png`}
                 alt={`${vertical.name} logo`}
                 fill
                 className="object-contain drop-shadow-lg brightness-0 invert"
-                onError={(e) => {
-                  const img = e.target as HTMLImageElement;
-                  img.style.display = "none";
-                  img.parentElement!.classList.add(
-                    "flex", "items-center", "justify-center",
-                    "bg-white/10", "rounded-2xl"
-                  );
-                  img.parentElement!.innerHTML = `<span class="text-4xl text-white font-bold">${vertical.shortName.charAt(0)}</span>`;
-                }}
+                onError={handleImgError}
               />
             </div>
           </motion.div>
